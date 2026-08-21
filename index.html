@@ -1,596 +1,108 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BCNDigital — Webs para negocios de Barcelona</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FFFFFF;
-    --ink:#0F172A;
-    --ink-soft:#64748B;
-    --blue:#2F5FE0;
-    --blue-dark:#2247BD;
-    --blue-light:#EEF2FF;
-    --purple:#7C3AED;
-    --purple-light:#F3EBFF;
-    --border:#E6E8EE;
-    --radius:16px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
-  h1,h2,h3{margin:0;}
+BCNDigital
+ES
+CA
+EN
+Empezar
+☰
 
-  header{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);z-index:50;}
-  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:1180px;margin:0 auto;}
-  .logo{font-weight:800;font-size:1.2rem;}
-  .logo .accent{color:var(--blue);}
-  .nav-links{display:flex;gap:30px;align-items:center;}
-  .nav-links a{font-size:0.92rem;font-weight:500;color:var(--ink-soft);}
-  .nav-links a:hover{color:var(--ink);}
-  .nav-right{display:flex;align-items:center;gap:16px;}
-  .lang-switch{display:flex;gap:2px;background:#F5F6FA;border-radius:20px;padding:3px;}
-  .lang-switch button{border:none;background:transparent;padding:5px 11px;border-radius:16px;font-size:0.72rem;font-weight:700;cursor:pointer;color:var(--ink-soft);}
-  .lang-switch button.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,0.08);}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;font-family:'Inter';}
-  .btn-primary{background:var(--blue);color:#fff;}
-  .btn-primary:hover{background:var(--blue-dark);}
-  .btn-outline{background:#fff;border:1.5px solid var(--blue);color:var(--blue);}
-  .mobile-toggle{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;}
-  .mobile-menu{display:none;flex-direction:column;padding:0 28px 18px;}
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{padding:10px 0;border-top:1px solid var(--border);color:var(--ink-soft);font-weight:500;}
+Tú diriges tu empresa. Nosotros la web.
+BCNDigital ofrece webs limpias, rápidas y profesionales para negocios de todos los tamaños.
+Ver servicios Empezar ⚡ Entrega rápida ✦ Diseño limpio 💬 Soporte continuo
+QUÉ HACEMOS
+Servicios pensados para ti
+Ya necesites una web sencilla o algo más completo, te lo montamos.
+🌐
+Web nueva
+Página profesional desde cero, adaptada a tu negocio y lista para publicar.
+🔄
+Rediseño
+¿Ya tienes web? La modernizamos con mejor diseño y mejor rendimiento.
+🛠️
+Mantenimiento
+Actualizaciones, cambios de contenido y soporte continuo, incluido en tu plan.
+EL PROCESO
+Cómo funciona
+Cuatro pasos entre tu idea y tu web publicada.
+1
+Elige tu plan
+Selecciona el plan que mejor se adapte a tu negocio.
+2
+Rellena el cuestionario
+Cuéntanos sobre tu negocio y sube tus fotos.
+3
+Creamos tu web
+Diseñamos tu web con tu contenido, en tu idioma.
+4
+Recibe tu web lista
+Tu negocio, online, en pocos días.
+Antes de elegir tu plan, cuéntanos sobre tu negocio
+Rellena este formulario con tu nombre de marca, tus fotos y lo que quieres decir en tu web.
+Tu nombre
+Email
+Teléfono (opcional)
+Nombre del negocio o marca
+Sector
+            Peluquería / Barbería
+            Restaurante
+            Gimnasio
+            Otro
+          
+¿Qué ofreces o vendes?
+¿Qué quieres que diga tu web? (tono, textos que ya tengas)
+Sube tus fotos (logo, local, productos)
 
-  .hero{padding:90px 0 60px;text-align:center;}
-  .rule{width:60px;height:3px;background:var(--blue);margin:0 auto 26px;border-radius:2px;}
-  h1.headline{font-size:3rem;line-height:1.15;font-weight:800;margin-bottom:20px;}
-  h1.headline .blue{color:var(--blue);}
-  .subhead{font-size:1.15rem;color:var(--ink-soft);max-width:560px;margin:0 auto 34px;line-height:1.55;}
-  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
-  .feature-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-  .feature-pill{background:var(--purple-light);color:#5B21B6;font-size:0.85rem;font-weight:600;padding:9px 16px;border-radius:999px;display:flex;align-items:center;gap:6px;}
-
-  .section{padding:76px 0;}
-  .section-head{max-width:600px;margin:0 auto 46px;text-align:center;}
-  .eyebrow{color:var(--blue);font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:10px;}
-  .section-head h2{font-size:2.1rem;font-weight:800;margin-bottom:12px;}
-  .section-head p{color:var(--ink-soft);font-size:1rem;line-height:1.55;margin:0;}
-
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .service-card{border:1px solid var(--border);border-radius:var(--radius);padding:28px;}
-  .service-icon{width:46px;height:46px;border-radius:12px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px;}
-  .service-card h3{font-size:1.1rem;font-weight:700;margin-bottom:10px;}
-  .service-card p{color:var(--ink-soft);font-size:0.9rem;line-height:1.55;margin:0;}
-
-  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
-  .step-card{border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:relative;}
-  .step-num{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px;}
-  .step-card h3{font-size:1rem;font-weight:700;margin-bottom:8px;}
-  .step-card p{color:var(--ink-soft);font-size:0.87rem;line-height:1.5;margin:0;}
-
-  .quest-box{background:var(--blue-light);border-radius:var(--radius);padding:50px;text-align:center;}
-  .quest-box h2{font-size:1.7rem;font-weight:800;margin-bottom:10px;}
-  .quest-box p{color:var(--ink-soft);margin:0 0 28px;}
-  .form-placeholder{border:2px dashed #B9C4F2;border-radius:12px;padding:56px 20px;margin-bottom:26px;color:#5B6BA8;font-size:0.82rem;background:#fff;}
-  .form-placeholder .icon{font-size:1.8rem;margin-bottom:10px;}
-  .quest-form{background:#fff;border-radius:12px;padding:32px;margin-bottom:22px;text-align:left;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .form-field{margin-bottom:16px;}
-  .form-field label{display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;color:var(--ink);}
-  .form-field input,.form-field select,.form-field textarea{
-    width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:8px;
-    font-family:'Inter';font-size:0.9rem;color:var(--ink);background:#FAFBFF;
-  }
-  .form-field textarea{resize:vertical;}
-  .photo-note{display:flex;gap:10px;align-items:center;background:var(--purple-light);color:#5B21B6;
-    border-radius:10px;padding:12px 16px;font-size:0.85rem;margin-bottom:18px;}
-  .form-success{background:#DCFCE7;color:#166534;border-radius:12px;padding:20px;font-weight:600;}
-  @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
-
-  .style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .style-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-  .style-preview{height:150px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:1.1rem;}
-  .style-card:nth-child(1) .style-preview{background:linear-gradient(135deg,#2F5FE0,#5C7EF2);}
-  .style-card:nth-child(2) .style-preview{background:linear-gradient(135deg,#111827,#374151);}
-  .style-card:nth-child(3) .style-preview{background:linear-gradient(135deg,#7C3AED,#A78BFA);}
-  .style-info{padding:20px;}
-  .style-badge{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px;}
-  .style-info h3{font-size:1rem;font-weight:700;margin-bottom:6px;}
-  .style-info p{color:var(--ink-soft);font-size:0.85rem;margin:0;line-height:1.5;}
-
-  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;}
-  .plan-card{border:1.5px solid var(--border);border-radius:var(--radius);padding:30px 26px;position:relative;background:#fff;}
-  .plan-card.standard{border-color:var(--blue);border-width:2px;}
-  .plan-card.premium{border-color:var(--purple);border-width:2px;}
-  .plan-badge{position:absolute;top:-13px;right:24px;font-size:0.72rem;font-weight:700;padding:5px 14px;border-radius:999px;color:#fff;}
-  .plan-card.standard .plan-badge{background:var(--blue);}
-  .plan-card.premium .plan-badge{background:var(--purple);}
-  .plan-name{font-size:1.3rem;font-weight:800;margin-bottom:14px;}
-  .plan-price{font-size:2.6rem;font-weight:800;margin-bottom:2px;}
-  .plan-price sub{font-size:0.95rem;font-weight:600;color:var(--ink-soft);}
-  .plan-features{list-style:none;padding:0;margin:20px 0 26px;}
-  .plan-features li{display:flex;gap:10px;align-items:flex-start;font-size:0.87rem;padding:7px 0;color:#374151;}
-  .plan-features li .check{color:var(--blue);font-weight:800;flex-shrink:0;}
-  .plan-card.premium .plan-features li .check{color:var(--purple);}
-  .plan-cta{width:100%;justify-content:center;}
-  .plan-card.basic .plan-cta,.plan-card.standard .plan-cta{background:var(--blue);color:#fff;}
-  .plan-card.premium .plan-cta{background:var(--purple);color:#fff;}
-  .whatsapp-note{text-align:center;font-size:0.78rem;color:var(--ink-soft);margin-top:12px;}
-
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
-  .about-grid p{color:var(--ink-soft);line-height:1.6;margin:0 0 16px;}
-  .stat-row{display:flex;gap:14px;margin-top:24px;}
-  .stat-box{border:1px solid var(--border);border-radius:12px;padding:16px 20px;flex:1;text-align:center;}
-  .stat-box .num{font-size:1rem;font-weight:800;color:var(--blue);}
-  .stat-box .label{font-size:0.78rem;color:var(--ink-soft);margin-top:2px;}
-  .about-visual{background:#F8F9FC;border:1px solid var(--border);border-radius:20px;padding:60px 30px;text-align:center;}
-  .about-visual .logo-lg{font-weight:800;font-size:1.9rem;}
-  .about-visual .logo-lg .accent{color:var(--blue);}
-  .about-visual .tag{color:var(--ink-soft);font-size:0.78rem;letter-spacing:0.06em;margin-top:8px;text-transform:uppercase;font-weight:600;}
-
-  footer{background:var(--ink);color:#fff;padding:56px 0 28px;margin-top:20px;}
-  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:36px;}
-  .footer-links{display:flex;gap:44px;flex-wrap:wrap;}
-  .footer-col h4{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#9CA3AF;margin:0 0 14px;font-weight:700;}
-  .footer-col a{display:block;color:#D1D5DB;font-size:0.88rem;margin-bottom:9px;}
-  .footer-bottom{border-top:1px solid #1F2937;padding-top:22px;font-size:0.78rem;color:#9CA3AF;}
-
-  @media(max-width:860px){
-    .about-grid{grid-template-columns:1fr;}
-    .services-grid,.steps-grid,.style-grid,.pricing-grid{grid-template-columns:1fr;}
-    h1.headline{font-size:2.1rem;}
-    .nav-links{display:none;}
-    .mobile-toggle{display:block;}
-  }
-  @media(min-width:861px){.mobile-menu{display:none !important;}}
-</style>
-</head>
-<body>
-
-<header>
-  <nav>
-    <div class="logo">BCN<span class="accent">Digital</span></div>
-    <div class="nav-links">
-      <a href="#servicios" data-i18n="nav_services">Servicios</a>
-      <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
-      <a href="#precios" data-i18n="nav_pricing">Precios</a>
-      <a href="#sobre" data-i18n="nav_about">Sobre nosotros</a>
-    </div>
-    <div class="nav-right">
-      <div class="lang-switch">
-        <button data-lang="es" class="active">ES</button>
-        <button data-lang="ca">CA</button>
-        <button data-lang="en">EN</button>
-      </div>
-      <a href="#cuentanos" class="btn btn-primary" data-i18n="nav_cta">Empezar</a>
-      <button class="mobile-toggle" id="mobileToggle">☰</button>
-    </div>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#servicios" data-i18n="nav_services">Servicios</a>
-    <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
-    <a href="#precios" data-i18n="nav_pricing">Precios</a>
-    <a href="#sobre" data-i18n="nav_about">Sobre nosotros</a>
-  </div>
-</header>
-
-<section class="hero wrap">
-  <div class="rule"></div>
-  <h1 class="headline" data-i18n="hero_headline">Tú diriges tu empresa.<br><span class="blue">Nosotros la web.</span></h1>
-  <p class="subhead" data-i18n="hero_sub">BCNDigital ofrece webs limpias, rápidas y profesionales para negocios de todos los tamaños.</p>
-  <div class="hero-ctas">
-    <a href="#servicios" class="btn btn-outline" data-i18n="hero_cta2">Ver servicios</a>
-    <a href="#cuentanos" class="btn btn-primary" data-i18n="hero_cta1">Empezar</a>
-  </div>
-  <div class="feature-pills">
-    <span class="feature-pill" data-i18n="pill1">⚡ Entrega rápida</span>
-    <span class="feature-pill" data-i18n="pill2">✦ Diseño limpio</span>
-    <span class="feature-pill" data-i18n="pill3">💬 Soporte continuo</span>
-  </div>
-</section>
-
-<section class="section" id="servicios">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="services_eyebrow">Qué hacemos</span>
-      <h2 data-i18n="services_title">Servicios pensados para ti</h2>
-      <p data-i18n="services_sub">Ya necesites una web sencilla o algo más completo, te lo montamos.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">🌐</div>
-        <h3 data-i18n="service1_t">Web nueva</h3>
-        <p data-i18n="service1_d">Página profesional desde cero, adaptada a tu negocio y lista para publicar.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🔄</div>
-        <h3 data-i18n="service2_t">Rediseño</h3>
-        <p data-i18n="service2_d">¿Ya tienes web? La modernizamos con mejor diseño y mejor rendimiento.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🛠️</div>
-        <h3 data-i18n="service3_t">Mantenimiento</h3>
-        <p data-i18n="service3_d">Actualizaciones, cambios de contenido y soporte continuo, incluido en tu plan.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="como-funciona" style="background:#FAFBFF;">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="how_eyebrow">El proceso</span>
-      <h2 data-i18n="how_title">Cómo funciona</h2>
-      <p data-i18n="how_sub">Cuatro pasos entre tu idea y tu web publicada.</p>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card"><div class="step-num">1</div><h3 data-i18n="step1_t">Elige tu plan</h3><p data-i18n="step1_d">Selecciona el plan que mejor se adapte a tu negocio.</p></div>
-      <div class="step-card"><div class="step-num">2</div><h3 data-i18n="step2_t">Rellena el cuestionario</h3><p data-i18n="step2_d">Cuéntanos sobre tu negocio y sube tus fotos.</p></div>
-      <div class="step-card"><div class="step-num">3</div><h3 data-i18n="step3_t">Creamos tu web</h3><p data-i18n="step3_d">Diseñamos tu web con tu contenido, en tu idioma.</p></div>
-      <div class="step-card"><div class="step-num">4</div><h3 data-i18n="step4_t">Recibe tu web lista</h3><p data-i18n="step4_d">Tu negocio, online, en pocos días.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="cuentanos">
-  <div class="wrap">
-    <div class="quest-box">
-      <h2 data-i18n="quest_title">Antes de elegir tu plan, cuéntanos sobre tu negocio</h2>
-      <p data-i18n="quest_sub">Rellena este formulario con tu nombre de marca, tus fotos y lo que quieres decir en tu web.</p>
-      <form class="quest-form" id="questForm" action="https://formspree.io/f/xljrpzgv" method="POST">
-        <div class="form-row">
-          <div class="form-field"><label data-i18n="f_name">Tu nombre</label><input type="text" name="nombre" required></div>
-          <div class="form-field"><label data-i18n="f_email">Email</label><input type="email" name="email" required></div>
-        </div>
-        <div class="form-row">
-          <div class="form-field"><label data-i18n="f_phone">Teléfono (opcional)</label><input type="tel" name="telefono"></div>
-          <div class="form-field"><label data-i18n="f_business">Nombre del negocio o marca</label><input type="text" name="negocio" required></div>
-        </div>
-        <div class="form-field">
-          <label data-i18n="f_sector">Sector</label>
-          <select name="sector">
-            <option data-i18n="f_sector_opt1">Peluquería / Barbería</option>
-            <option data-i18n="f_sector_opt2">Restaurante</option>
-            <option data-i18n="f_sector_opt3">Gimnasio</option>
-            <option data-i18n="f_sector_opt4">Otro</option>
-          </select>
-        </div>
-        <div class="form-field"><label data-i18n="f_offer">¿Qué ofreces o vendes?</label><textarea name="ofrece" rows="3" required></textarea></div>
-        <div class="form-field"><label data-i18n="f_tone">¿Qué quieres que diga tu web? (tono, textos que ya tengas)</label><textarea name="tono" rows="3"></textarea></div>
-        <div class="form-field">
-          <label data-i18n="f_photos">Sube tus fotos (logo, local, productos)</label>
-          <input type="file" id="photoInput" accept="image/*" multiple style="padding:8px;">
-          <div id="photoStatus" style="font-size:0.8rem;color:var(--ink-soft);margin-top:6px;"></div>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="f_submit">Enviar</button>
-      </form>
-      <div class="form-success" id="formSuccess" style="display:none;">
-        <span data-i18n="f_success">¡Gracias! Ahora mándanos tus fotos a info@bcndigital.es y elige tu plan abajo.</span>
-      </div>
-      <a href="#precios" class="btn btn-primary" data-i18n="quest_cta">Ver planes</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="estilos" style="background:#FAFBFF;">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="style_eyebrow">Ejemplos</span>
-      <h2 data-i18n="style_title">Ejemplos de estilo</h2>
-      <p data-i18n="style_sub">Estos son ejemplos del tipo de diseño que podemos crear para tu negocio.</p>
-    </div>
-    <div class="style-grid">
-      <div class="style-card">
-        <div class="style-preview">BCNDigital</div>
-        <div class="style-info"><span class="style-badge" data-i18n="style1_badge">Estilo Clásico</span><h3 data-i18n="style1_t">Limpio y directo</h3><p data-i18n="style1_d">Ideal para negocios que quieren claridad ante todo.</p></div>
-      </div>
-      <div class="style-card">
-        <div class="style-preview">BCNDigital</div>
-        <div class="style-info"><span class="style-badge" data-i18n="style2_badge">Estilo Moderno</span><h3 data-i18n="style2_t">Oscuro y elegante</h3><p data-i18n="style2_d">Para marcas con una imagen más sofisticada.</p></div>
-      </div>
-      <div class="style-card">
-        <div class="style-preview">BCNDigital</div>
-        <div class="style-info"><span class="style-badge" data-i18n="style3_badge">Estilo Minimalista</span><h3 data-i18n="style3_t">Colorido y cercano</h3><p data-i18n="style3_d">Para negocios con un tono más cercano y accesible.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="precios">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="price_eyebrow">Precios</span>
-      <h2 data-i18n="price_title">Precios simples y transparentes</h2>
-      <p data-i18n="price_sub">Sin costes ocultos. Elige el plan que se adapte a tu proyecto.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="plan-card basic">
-        <div class="plan-name" data-i18n="basic_name">Básico</div>
-        <div class="plan-price">50 €</div>
-        <ul class="plan-features" data-i18n-list="basic_features"></ul>
-        <a href="#" class="btn plan-cta" data-i18n="cta_choose">Elegir plan</a>
-        <div class="whatsapp-note" data-i18n="cta_whatsapp">o escríbenos a info@bcndigital.es</div>
-      </div>
-      <div class="plan-card standard">
-        <span class="plan-badge" data-i18n="standard_badge">Más elegido</span>
-        <div class="plan-name" data-i18n="standard_name">Estándar</div>
-        <div class="plan-price">100 € <sub>+ 10 €/mes</sub></div>
-        <ul class="plan-features" data-i18n-list="standard_features"></ul>
-        <a href="#" class="btn plan-cta" data-i18n="cta_choose">Elegir plan</a>
-        <div class="whatsapp-note" data-i18n="cta_whatsapp">o escríbenos a info@bcndigital.es</div>
-      </div>
-      <div class="plan-card premium">
-        <span class="plan-badge" data-i18n="premium_badge">Todo incluido</span>
-        <div class="plan-name" data-i18n="premium_name">Premium</div>
-        <div class="plan-price">150 € <sub>+ 20 €/mes</sub></div>
-        <ul class="plan-features" data-i18n-list="premium_features"></ul>
-        <a href="#" class="btn plan-cta" data-i18n="cta_choose">Elegir plan</a>
-        <div class="whatsapp-note" data-i18n="cta_whatsapp">o escríbenos a info@bcndigital.es</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="sobre">
-  <div class="wrap about-grid">
-    <div>
-      <span class="eyebrow" data-i18n="about_eyebrow">Sobre BCNDigital</span>
-      <h2 style="font-size:1.9rem;font-weight:800;margin:12px 0 16px;" data-i18n="about_title">Con base en Barcelona.</h2>
-      <p data-i18n="about_p1">BCNDigital es un estudio que ayuda a negocios locales de Barcelona a tener presencia online, sin líos técnicos y sin precios de agencia grande.</p>
-      <div class="stat-row">
-        <div class="stat-box"><div class="num" data-i18n="about_badge1">Barcelona</div><div class="label" data-i18n="about_badge1_l">Con base en</div></div>
-        <div class="stat-box"><div class="num" data-i18n="about_badge2">2026</div><div class="label" data-i18n="about_badge2_l">Lanzamiento</div></div>
-      </div>
-    </div>
-    <div class="about-visual">
-      <div class="logo-lg">BCN<span class="accent">Digital</span></div>
-      <div class="tag" data-i18n="about_visual_tag">Estudio web · Barcelona</div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="logo" style="color:#fff;">BCN<span class="accent">Digital</span></div>
-        <p style="color:#9CA3AF;font-size:0.85rem;max-width:240px;margin-top:12px;" data-i18n="footer_tag">Webs para negocios locales de Barcelona.</p>
-      </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h4 data-i18n="footer_col1">Navegación</h4>
-          <a href="#servicios" data-i18n="nav_services">Servicios</a>
-          <a href="#precios" data-i18n="nav_pricing">Precios</a>
-          <a href="#sobre" data-i18n="nav_about">Sobre nosotros</a>
-        </div>
-        <div class="footer-col">
-          <h4 data-i18n="footer_col2">Contacto</h4>
-          <a href="mailto:info@bcndigital.es" data-i18n="footer_email">info@bcndigital.es</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">© 2026 BCNDigital. <span data-i18n="footer_rights">Todos los derechos reservados.</span></div>
-  </div>
-</footer>
-
-<script>
-const translations = {
-  es: {
-    nav_services:"Servicios", nav_how:"Cómo funciona", nav_pricing:"Precios", nav_about:"Sobre nosotros", nav_cta:"Empezar",
-    hero_headline:"Tú diriges tu empresa.<br><span class=\"blue\">Nosotros la web.</span>",
-    hero_sub:"BCNDigital ofrece webs limpias, rápidas y profesionales para negocios de todos los tamaños.",
-    hero_cta1:"Empezar", hero_cta2:"Ver servicios",
-    pill1:"⚡ Entrega rápida", pill2:"✦ Diseño limpio", pill3:"💬 Soporte continuo",
-    services_eyebrow:"Qué hacemos", services_title:"Servicios pensados para ti", services_sub:"Ya necesites una web sencilla o algo más completo, te lo montamos.",
-    service1_t:"Web nueva", service1_d:"Página profesional desde cero, adaptada a tu negocio y lista para publicar.",
-    service2_t:"Rediseño", service2_d:"¿Ya tienes web? La modernizamos con mejor diseño y mejor rendimiento.",
-    service3_t:"Mantenimiento", service3_d:"Actualizaciones, cambios de contenido y soporte continuo, incluido en tu plan.",
-    how_eyebrow:"El proceso", how_title:"Cómo funciona", how_sub:"Cuatro pasos entre tu idea y tu web publicada.",
-    step1_t:"Elige tu plan", step1_d:"Selecciona el plan que mejor se adapte a tu negocio.",
-    step2_t:"Rellena el cuestionario", step2_d:"Cuéntanos sobre tu negocio y sube tus fotos.",
-    step3_t:"Creamos tu web", step3_d:"Diseñamos tu web con tu contenido, en tu idioma.",
-    step4_t:"Recibe tu web lista", step4_d:"Tu negocio, online, en pocos días.",
-    quest_title:"Antes de elegir tu plan, cuéntanos sobre tu negocio",
-    quest_sub:"Rellena este formulario con tu nombre de marca, tus fotos y lo que quieres decir en tu web.",
-    quest_cta:"Ver planes",
-    f_name:"Tu nombre", f_email:"Email", f_phone:"Teléfono (opcional)", f_business:"Nombre del negocio o marca",
-    f_sector:"Sector", f_sector_opt1:"Peluquería / Barbería", f_sector_opt2:"Restaurante", f_sector_opt3:"Gimnasio", f_sector_opt4:"Otro",
-    f_offer:"¿Qué ofreces o vendes?", f_tone:"¿Qué quieres que diga tu web? (tono, textos que ya tengas)",
-    f_photos:"Sube tus fotos (logo, local, productos)",
-    f_submit:"Enviar", f_success:"¡Gracias! Ahora mándanos tus fotos a info@bcndigital.es y elige tu plan abajo.",
-    style_eyebrow:"Ejemplos", style_title:"Ejemplos de estilo", style_sub:"Estos son ejemplos del tipo de diseño que podemos crear para tu negocio.",
-    style1_badge:"Estilo Clásico", style1_t:"Limpio y directo", style1_d:"Ideal para negocios que quieren claridad ante todo.",
-    style2_badge:"Estilo Moderno", style2_t:"Oscuro y elegante", style2_d:"Para marcas con una imagen más sofisticada.",
-    style3_badge:"Estilo Minimalista", style3_t:"Colorido y cercano", style3_d:"Para negocios con un tono más cercano y accesible.",
-    price_eyebrow:"Precios", price_title:"Precios simples y transparentes", price_sub:"Sin costes ocultos. Elige el plan que se adapte a tu proyecto.",
-    basic_name:"Básico", standard_name:"Estándar", standard_badge:"Más elegido", premium_name:"Premium", premium_badge:"Todo incluido",
-    cta_choose:"Elegir plan", cta_whatsapp:"o escríbenos a info@bcndigital.es",
-    about_eyebrow:"Sobre BCNDigital", about_title:"Con base en Barcelona.",
-    about_p1:"No necesitas saber nada de tecnología. Nosotros diseñamos, montamos y conectamos todo: tu web, tu sistema de reservas y un asistente que responde a tus clientes aunque estés cerrado. Tú solo te preocupas de tu negocio.",
-    about_p2:"",
-    about_badge1:"Barcelona", about_badge1_l:"Con base en", about_badge2:"2026", about_badge2_l:"Lanzamiento",
-    about_visual_tag:"Estudio web · Barcelona",
-    footer_tag:"Webs para negocios locales de Barcelona.", footer_col1:"Navegación", footer_col2:"Contacto",
-    footer_email:"info@bcndigital.es", footer_rights:"Todos los derechos reservados.",
-    basic_features:["Página única (hasta 3 secciones)","1 idioma","Diseño adaptado a móvil","Información de contacto y redes sociales","Mapa de Google integrado","Formulario de contacto","1 revisión incluida","Soporte por email"],
-    standard_features:["Todo lo de Básico","Web multi-página (hasta 5 páginas)","3 idiomas (catalán, castellano, inglés)","Galería de imágenes","Testimonios y preguntas frecuentes","Calendario de reservas online","SEO básico","2 revisiones incluidas"],
-    premium_features:["Todo lo de Estándar","Asistente virtual 24/7","Pagos automáticos con recordatorios","Configuración de Google Analytics","3 revisiones incluidas","Soporte prioritario por email"]
-  },
-  ca: {
-    nav_services:"Serveis", nav_how:"Com funciona", nav_pricing:"Preus", nav_about:"Sobre nosaltres", nav_cta:"Comença",
-    hero_headline:"Tu portes el teu negoci.<br><span class=\"blue\">Nosaltres, la web.</span>",
-    hero_sub:"BCNDigital ofereix webs netes, ràpides i professionals per a negocis de totes les mides.",
-    hero_cta1:"Comença", hero_cta2:"Veure serveis",
-    pill1:"⚡ Entrega ràpida", pill2:"✦ Disseny net", pill3:"💬 Suport continu",
-    services_eyebrow:"Què fem", services_title:"Serveis pensats per a tu", services_sub:"Tant si necessites una web senzilla com una de més completa, la muntem.",
-    service1_t:"Web nova", service1_d:"Pàgina professional des de zero, adaptada al teu negoci i llesta per publicar.",
-    service2_t:"Redisseny", service2_d:"Ja tens web? La modernitzem amb millor disseny i rendiment.",
-    service3_t:"Manteniment", service3_d:"Actualitzacions, canvis de contingut i suport continu, inclòs al teu pla.",
-    how_eyebrow:"El procés", how_title:"Com funciona", how_sub:"Quatre passos entre la teva idea i la teva web publicada.",
-    step1_t:"Tria el teu pla", step1_d:"Selecciona el pla que millor s'adapti al teu negoci.",
-    step2_t:"Omple el qüestionari", step2_d:"Explica'ns el teu negoci i puja les teves fotos.",
-    step3_t:"Creem la teva web", step3_d:"Dissenyem la teva web amb el teu contingut, en el teu idioma.",
-    step4_t:"Rep la teva web llesta", step4_d:"El teu negoci, en línia, en pocs dies.",
-    quest_title:"Abans de triar el teu pla, explica'ns el teu negoci",
-    quest_sub:"Omple aquest formulari amb el nom de la teva marca, les teves fotos i el que vols dir a la teva web.",
-    quest_cta:"Veure plans",
-    f_name:"El teu nom", f_email:"Correu", f_phone:"Telèfon (opcional)", f_business:"Nom del negoci o marca",
-    f_sector:"Sector", f_sector_opt1:"Perruqueria / Barberia", f_sector_opt2:"Restaurant", f_sector_opt3:"Gimnàs", f_sector_opt4:"Altres",
-    f_offer:"Què ofereixes o vens?", f_tone:"Què vols que digui la teva web? (to, textos que ja tinguis)",
-    f_photos:"Puja les teves fotos (logo, local, productes)",
-    f_submit:"Enviar", f_success:"Gràcies! Ara envia'ns les teves fotos a info@bcndigital.es i tria el teu pla a sota.",
-    style_eyebrow:"Exemples", style_title:"Exemples d'estil", style_sub:"Aquests són exemples del tipus de disseny que podem crear per al teu negoci.",
-    style1_badge:"Estil Clàssic", style1_t:"Net i directe", style1_d:"Ideal per a negocis que volen claredat per sobre de tot.",
-    style2_badge:"Estil Modern", style2_t:"Fosc i elegant", style2_d:"Per a marques amb una imatge més sofisticada.",
-    style3_badge:"Estil Minimalista", style3_t:"Colorit i proper", style3_d:"Per a negocis amb un to més proper i accessible.",
-    price_eyebrow:"Preus", price_title:"Preus simples i transparents", price_sub:"Sense costos ocults. Tria el pla que s'adapti al teu projecte.",
-    basic_name:"Bàsic", standard_name:"Estàndard", standard_badge:"El més triat", premium_name:"Premium", premium_badge:"Tot inclòs",
-    cta_choose:"Triar pla", cta_whatsapp:"o escriu-nos a info@bcndigital.es",
-    about_eyebrow:"Sobre BCNDigital", about_title:"Amb base a Barcelona.",
-    about_p1:"No necessites saber res de tecnologia. Nosaltres dissenyem, muntem i connectem tot: la teva web, el sistema de reserves i un assistent que respon als teus clients encara que estiguis tancat. Tu només et preocupes del teu negoci.",
-    about_p2:"",
-    about_badge1:"Barcelona", about_badge1_l:"Amb base a", about_badge2:"2026", about_badge2_l:"Llançament",
-    about_visual_tag:"Estudi web · Barcelona",
-    footer_tag:"Webs per a negocis locals de Barcelona.", footer_col1:"Navegació", footer_col2:"Contacte",
-    footer_email:"info@bcndigital.es", footer_rights:"Tots els drets reservats.",
-    basic_features:["Pàgina única (fins a 3 seccions)","1 idioma","Disseny adaptat a mòbil","Informació de contacte i xarxes socials","Mapa de Google integrat","Formulari de contacte","1 revisió inclosa","Suport per correu"],
-    standard_features:["Tot el de Bàsic","Web multi-pàgina (fins a 5 pàgines)","3 idiomes (català, castellà, anglès)","Galeria d'imatges","Testimonis i preguntes freqüents","Calendari de reserves en línia","SEO bàsic","2 revisions incloses"],
-    premium_features:["Tot el d'Estàndard","Assistent virtual 24/7","Pagaments automàtics amb recordatoris","Configuració de Google Analytics","3 revisions incloses","Suport prioritari per correu"]
-  },
-  en: {
-    nav_services:"Services", nav_how:"How it works", nav_pricing:"Pricing", nav_about:"About", nav_cta:"Get Started",
-    hero_headline:"You run your business.<br><span class=\"blue\">We run your website.</span>",
-    hero_sub:"BCNDigital delivers clean, fast, professional websites for businesses of all sizes.",
-    hero_cta1:"Get Started", hero_cta2:"See services",
-    pill1:"⚡ Fast delivery", pill2:"✦ Clean design", pill3:"💬 Ongoing support",
-    services_eyebrow:"What we do", services_title:"Services built for you", services_sub:"Whether you need a simple site or something more complete, we've got you covered.",
-    service1_t:"New website", service1_d:"A professional page built from scratch, tailored to your business and ready to launch.",
-    service2_t:"Redesign", service2_d:"Already have a site? We modernize it with better design and performance.",
-    service3_t:"Maintenance", service3_d:"Updates, content changes, and ongoing support, included in your plan.",
-    how_eyebrow:"The process", how_title:"How it works", how_sub:"Four steps between your idea and your published website.",
-    step1_t:"Choose your plan", step1_d:"Pick the plan that fits your business.",
-    step2_t:"Fill out the questionnaire", step2_d:"Tell us about your business and upload your photos.",
-    step3_t:"We build your site", step3_d:"We design your website with your content, in your language.",
-    step4_t:"Get your site, ready to go", step4_d:"Your business, online, in a few days.",
-    quest_title:"Before choosing your plan, tell us about your business",
-    quest_sub:"Fill in this form with your brand name, photos, and what you want to say on your website.",
-    quest_cta:"See plans",
-    f_name:"Your name", f_email:"Email", f_phone:"Phone (optional)", f_business:"Business or brand name",
-    f_sector:"Sector", f_sector_opt1:"Hair salon / Barbershop", f_sector_opt2:"Restaurant", f_sector_opt3:"Gym", f_sector_opt4:"Other",
-    f_offer:"What do you offer or sell?", f_tone:"What do you want your website to say? (tone, existing text)",
-    f_photos:"Upload your photos (logo, storefront, products)",
-    f_submit:"Submit", f_success:"Thanks! Now send us your photos at info@bcndigital.es and choose your plan below.",
-    style_eyebrow:"Examples", style_title:"Style examples", style_sub:"These are examples of the kind of design we can create for your business.",
-    style1_badge:"Classic Style", style1_t:"Clean and direct", style1_d:"Ideal for businesses that want clarity above all.",
-    style2_badge:"Modern Style", style2_t:"Dark and elegant", style2_d:"For brands with a more sophisticated image.",
-    style3_badge:"Minimalist Style", style3_t:"Colorful and warm", style3_d:"For businesses with a more approachable tone.",
-    price_eyebrow:"Pricing", price_title:"Simple, transparent pricing", price_sub:"No hidden costs. Choose the plan that fits your project.",
-    basic_name:"Basic", standard_name:"Standard", standard_badge:"Most chosen", premium_name:"Premium", premium_badge:"Everything included",
-    cta_choose:"Choose plan", cta_whatsapp:"or email us at info@bcndigital.es",
-    about_eyebrow:"About BCNDigital", about_title:"Based in Barcelona.",
-    about_p1:"You don't need to know anything about technology. We design, build, and connect everything: your website, your booking system, and an assistant that answers your customers even when you're closed. You just focus on your business.",
-    about_p2:"",
-    about_badge1:"Barcelona", about_badge1_l:"Based in", about_badge2:"2026", about_badge2_l:"Launching",
-    about_visual_tag:"Web studio · Barcelona",
-    footer_tag:"Websites for local Barcelona businesses.", footer_col1:"Navigation", footer_col2:"Contact",
-    footer_email:"info@bcndigital.es", footer_rights:"All rights reserved.",
-    basic_features:["Single page (up to 3 sections)","1 language","Mobile-friendly design","Contact info and social links","Google Maps embed","Contact form","1 revision included","Email support"],
-    standard_features:["Everything in Basic","Multi-page site (up to 5 pages)","3 languages (Catalan, Spanish, English)","Image gallery","Testimonials and FAQ","Online booking calendar","Basic SEO","2 revisions included"],
-    premium_features:["Everything in Standard","24/7 virtual assistant","Automatic payments with reminders","Google Analytics setup","3 revisions included","Priority email support"]
-  }
-};
-
-function setLanguage(lang){
-  const t = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.getAttribute('data-i18n');
-    if(t[key]!==undefined) el.innerHTML = t[key];
-  });
-  document.querySelectorAll('[data-i18n-list]').forEach(ul=>{
-    const key = ul.getAttribute('data-i18n-list');
-    const items = t[key];
-    if(items) ul.innerHTML = items.map(i=>`<li><span class="check">✓</span>${i}</li>`).join('');
-  });
-  document.querySelectorAll('.lang-switch button').forEach(b=>{
-    b.classList.toggle('active', b.getAttribute('data-lang')===lang);
-  });
-  document.documentElement.lang = lang;
-}
-
-document.querySelectorAll('.lang-switch button').forEach(btn=>{
-  btn.addEventListener('click', ()=> setLanguage(btn.getAttribute('data-lang')));
-});
-document.getElementById('mobileToggle').addEventListener('click', ()=>{
-  document.getElementById('mobileMenu').classList.toggle('open');
-});
-document.querySelectorAll('#mobileMenu a').forEach(a=>{
-  a.addEventListener('click', ()=> document.getElementById('mobileMenu').classList.remove('open'));
-});
-
-const CLOUDINARY_CLOUD_NAME = 'x4ididr4';
-const CLOUDINARY_UPLOAD_PRESET = 'iaqqwtqv';
-
-document.getElementById('questForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const form = e.target;
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const originalBtnText = submitBtn.textContent;
-  submitBtn.disabled = true;
-
-  const photoInput = document.getElementById('photoInput');
-  const photoStatus = document.getElementById('photoStatus');
-  let photoUrls = [];
-
-  if(photoInput.files.length > 0){
-    submitBtn.textContent = 'Subiendo fotos...';
-    photoStatus.textContent = `Subiendo ${photoInput.files.length} foto(s)...`;
-    try{
-      const uploadPromises = Array.from(photoInput.files).map(file => {
-        const fd = new FormData();
-        fd.append('file', file);
-        fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-        return fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-          method: 'POST', body: fd
-        }).then(r => r.json());
-      });
-      const results = await Promise.all(uploadPromises);
-      photoUrls = results.map(r => r.secure_url).filter(Boolean);
-      photoStatus.textContent = `${photoUrls.length} foto(s) subida(s) correctamente.`;
-    } catch(err){
-      photoStatus.textContent = 'Hubo un problema subiendo las fotos, pero continuamos con el resto del formulario.';
-    }
-  }
-
-  submitBtn.textContent = 'Enviando...';
-  const data = new FormData(form);
-  if(photoUrls.length > 0){
-    data.append('fotos', photoUrls.join('\n'));
-  }
-
-  try{
-    const res = await fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} });
-    if(res.ok){
-      form.style.display = 'none';
-      document.getElementById('formSuccess').style.display = 'block';
-    } else {
-      alert('Hubo un problema enviando el formulario. Prueba de nuevo o escríbenos a info@bcndigital.es.');
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
-    }
-  } catch(err){
-    alert('Hubo un problema enviando el formulario. Prueba de nuevo o escríbenos a info@bcndigital.es.');
-    submitBtn.disabled = false;
-    submitBtn.textContent = originalBtnText;
-  }
-});
-
-setLanguage('es');
-</script>
-
-</body>
-</html>
+Enviar
+Ver planes
+EJEMPLOS
+Ejemplos de estilo
+Estos son ejemplos del tipo de diseño que podemos crear para tu negocio.
+BCNDigital
+Estilo Clásico
+Limpio y directo
+Ideal para negocios que quieren claridad ante todo.
+BCNDigital
+Estilo Moderno
+Oscuro y elegante
+Para marcas con una imagen más sofisticada.
+BCNDigital
+Estilo Minimalista
+Colorido y cercano
+Para negocios con un tono más cercano y accesible.
+PRECIOS
+Precios simples y transparentes
+Sin costes ocultos. Elige el plan que se adapte a tu proyecto.
+Básico
+50 €
+	•	
+Elegir plan
+o escríbenos a info@bcndigital.es
+Más elegido
+Estándar
+100 € + 10 €/mes
+	•	
+Elegir plan
+o escríbenos a info@bcndigital.es
+Todo incluido
+Premium
+150 € + 20 €/mes
+	•	
+Elegir plan
+o escríbenos a info@bcndigital.es
+SOBRE BCNDIGITAL
+Con base en Barcelona.
+No necesitas saber nada de tecnología. Nosotros diseñamos, montamos y conectamos todo: tu web, tu sistema de reservas y un asistente que responde a tus clientes aunque estés cerrado. Tú solo te preocupas de tu negocio.
+Barcelona
+Con base en
+2026
+Lanzamiento
+BCNDigital
+ESTUDIO WEB · BARCELONA
+BCNDigital
+Con base en Barcelona. Trabajamos con negocios en cualquier lugar.
+NAVEGACIÓN
+Servicios
+Precios
+Sobre nosotros
+CONTACTO
+info@bcndigital.es
+© 2026 BCNDigital. Todos los derechos reservados.
